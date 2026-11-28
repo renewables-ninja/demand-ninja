@@ -175,8 +175,8 @@ def demand(
 
     # Upsample BAIT to hourly
     daily_bait.index = pd.date_range(
-        daily_bait.index[0] + pd.Timedelta("12H"),
-        daily_bait.index[-1] + pd.Timedelta("12H"),
+        daily_bait.index[0] + pd.Timedelta("12h"),
+        daily_bait.index[-1] + pd.Timedelta("12h"),
         freq="1D",
     )
     hourly_inputs["bait"] = daily_bait.reindex(hourly_inputs.index).interpolate(

@@ -21,7 +21,7 @@ def smooth_temperature(temperature: pd.Series, weights: list) -> pd.Series:
     # Run through each weight in turn going one time-step backwards each time
     for w in weights:
         # Create a time series of temperatures the day before
-        lag = lag.shift(1, fill_value=lag[0])
+        lag = lag.shift(1, fill_value=lag.iloc[0])
 
         # Add on these lagged temperatures multiplied by this smoothing factor
         if w != 0:
